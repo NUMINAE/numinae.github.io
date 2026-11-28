@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numinae Studio</title>
+<meta name="description" content="Digital and AI studio. Telegram bots and Mini Apps, websites and stores, commercials, product photography, motion and characters. Message me on Telegram: @NuminaeStudio.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://numinae.github.io/">
+<meta property="og:title" content="Numinae Studio">
+<meta property="og:description" content="Telegram bots and Mini Apps, websites, commercials, product photography and characters. Every Numinae link in one place.">
+<meta property="og:image" content="https://numinae.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Numinae">
+<link rel="preload" href="fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<style>
+@font-face{font-family:Michroma;src:url(fonts/michroma.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(fonts/plex-sans-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(fonts/plex-sans-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url(fonts/plex-sans-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/plex-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+
+/* Numinae Studio tokens: the brand lives on black, so this page commits to the dark theme. */
+:root{
+  --void:#000;--surface:#111214;--raised:#1A1C1F;--fog:#4E5156;--bone:#E9E9E7;
+  --ink:#E9E9E7;--muted:#9A9DA3;--edge:#24262A;--hairline:#2A2C30;
+  --magenta:#E23A8E;--cyan:#2FB8D8;
+  --display:Michroma,Eurostile,Arial,sans-serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --r-s:12px;--r-m:20px;--r-l:32px;--pill:999px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--void);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--void);color:var(--ink);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+img{display:block;max-width:100%}
+
+/* ---------- hero: the brand photograph, content starts under the waterline ---------- */
+.hero{position:relative;width:100%;overflow:hidden;background:var(--void)}
+.hero picture,.hero img{width:100%}
+.hero img{height:auto;aspect-ratio:1080/1300;object-fit:cover;object-position:50% 100%;
+  max-height:min(72vh,720px);animation:surface 1.6s cubic-bezier(.2,.7,.2,1) both}
+@media (min-width:760px){.hero img{aspect-ratio:1920/853;max-height:min(64vh,640px)}}
+/* fade the photo's sides and top into the void, so it never ends in a hard edge */
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0) 26%),
+             linear-gradient(to right,#000,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 86%,#000)}
+@keyframes surface{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+
+.page{max-width:620px;margin:0 auto;padding-block:0 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:48px;position:relative;margin-top:-8px}
+.page>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) .85s both}
+.page>*:nth-child(1){animation-delay:.35s}.page>*:nth-child(2){animation-delay:.5s}
+.page>*:nth-child(3){animation-delay:.62s}.page>*:nth-child(4){animation-delay:.72s}
+.page>*:nth-child(5){animation-delay:.8s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero img,.page>*{animation:none}}
+
+/* ---------- intro ---------- */
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.intro .word{width:min(300px,72vw);height:auto}
+.intro .kicker{font:400 12px/16px var(--display);letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin:-6px 0 0}
+.intro p{margin:0;font-size:18px;line-height:29px;color:var(--ink);max-width:30em;text-wrap:balance}
+
+/* ---------- the main door: Telegram DM ---------- */
+.dm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;
+  padding:18px 18px 18px 20px;border-radius:var(--r-l);background:var(--bone);color:#0B0B0C;
+  transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.dm:hover{transform:translateY(-2px)}
+.dm:active{transform:scale(.985)}
+.dm .ic{width:52px;height:52px;border-radius:var(--pill);background:#0B0B0C;color:var(--bone);display:grid;place-items:center}
+.dm .t{display:flex;flex-direction:column;min-width:0}
+.dm .t b{font:600 18px/24px var(--sans);white-space:nowrap}
+@media (max-width:400px){.dm{gap:12px;padding:16px 14px 16px 16px}.dm .ic{width:46px;height:46px}.dm .t b{font-size:17px}}
+.dm .t span{font:500 13px/20px var(--mono);letter-spacing:.04em;color:#3F4247}
+.dm .go{width:40px;height:40px;border-radius:var(--pill);border:1px solid rgba(0,0,0,.18);display:grid;place-items:center}
+.dm-note{margin:-36px 0 0;text-align:center;font-size:14px;line-height:22px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec h2{margin:0;font:400 12px/16px var(--display);letter-spacing:.24em;color:var(--muted);text-transform:uppercase;padding-left:4px}
+
+.links{display:flex;flex-direction:column;gap:10px}
+.link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;
+  padding:14px 16px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--edge);
+  transition:border-color .2s,background .2s}
+.link:hover{border-color:#3A3D42;background:#15171A}
+.link .ic{width:44px;height:44px;border-radius:var(--pill);background:var(--raised);display:grid;place-items:center;color:var(--ink)}
+.link .t{display:flex;flex-direction:column;min-width:0}
+.link .t b{font:600 16px/22px var(--sans)}
+.link .t b em{font:500 13px/20px var(--mono);font-style:normal;letter-spacing:.03em;color:var(--muted);margin-left:8px}
+.link .t span{font-size:14px;line-height:21px;color:var(--muted)}
+.link .go{color:var(--muted);transition:transform .2s,color .2s}
+.link:hover .go{transform:translateX(3px);color:var(--ink)}
+@media (max-width:400px){.link .t b em{display:block;margin-left:0}}
+
+/* ---------- live work ---------- */
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--edge);overflow:hidden;transition:border-color .2s}
+.tile:hover{border-color:#3A3D42}
+.tile .ph{aspect-ratio:16/10;overflow:hidden;background:var(--raised);margin:6px 6px 0;border-radius:14px}
+.tile .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .ph img{transform:scale(1.04)}
+.tile .t{padding:10px 12px 13px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile .t b{font:600 15px/21px var(--sans)}
+.tile .t span{font-size:13px;line-height:19px;color:var(--muted)}
+.tile.wide{grid-column:1/-1}
+.tile.wide .ph{aspect-ratio:16/7}
+@media (max-width:420px){.work{grid-template-columns:minmax(0,1fr)}.tile .ph{aspect-ratio:16/9}}
+
+/* ---------- services ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.group{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:var(--r-m);background:var(--surface);border:1px solid var(--edge)}
+.group h3{margin:0;font:600 15px/21px var(--sans)}
+.group .chips span{background:var(--raised)}
+.chips span{padding:7px 14px;border-radius:var(--pill);background:var(--surface);border:1px solid var(--edge);font-size:14px;line-height:20px}
+
+footer{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:13px;padding-top:8px}
+footer img{width:22px;height:22px;opacity:.8}
+</style>
+
+<header class="hero">
+  <picture>
+    <source media="(min-width:760px)" srcset="img/hero-wide.jpg">
+    <img src="img/hero-tall.jpg" alt="The Numinae bird standing at the edge of black water under a single light" width="1080" height="1300" fetchpriority="high">
+  </picture>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <img class="word" src="img/numinae-wordmark-white.svg" alt="Numinae" width="600" height="80">
+    <p class="kicker">Digital and AI studio</p>
+    <p>Numinae builds the digital side of a business: Telegram bots and Mini Apps, websites and stores. And it makes the visuals that sell it, with AI: commercials, product photography, motion and characters.</p>
+  </section>
+
+  <a class="dm" href="https://t.me/numinaestudio" aria-label="Message me on Telegram, @NuminaeStudio">
+    <span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6.5 2.2M21 4l-3.2 16-8.3-6.8M21 4 9.5 13.2v5.3l3-3"/></svg></span>
+    <span class="t"><b>Message me on Telegram</b><span>@NuminaeStudio</span></span>
+    <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+  </a>
+  <p class="dm-note">Tell me what you sell or what you need.</p>
+
+  <section class="sec" aria-labelledby="h-follow">
+    <h2 id="h-follow">Follow the work</h2>
+    <div class="links">
+      <a class="link" href="https://t.me/bynuminae">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6.5 2.2M21 4l-3.2 16-8.3-6.8M21 4 9.5 13.2v5.3l3-3"/></svg></span>
+        <span class="t"><b>Telegram channel<em>@ByNuminae</em></b><span>New work, how it was made, and AI news.</span></span>
+        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="https://x.com/numinae">
+        <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4 4 20"/></svg></span>
+        <span class="t"><b>X<em>@Numinae</em></b><span>Short takes and builds in progress.</span></span>
+        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="https://instagram.com/numinae.studio">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></span>
+        <span class="t"><b>Instagram<em>@numinae.studio</em></b><span>The visual work, in reels and carousels.</span></span>
+        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="link" href="https://github.com/NUMINAE">
+        <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
+        <span class="t"><b>GitHub<em>NUMINAE</em></b><span>The code behind the work, and every live demo.</span></span>
+        <svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-live">
+    <h2 id="h-live">Live work</h2>
+    <div class="work">
+      <a class="tile wide" href="https://numinae.github.io/tufa-drop/">
+        <span class="ph"><img src="img/work/tufa.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+        <span class="t"><b>TUFA</b><span>A streetwear drop page, and the same store as a Telegram Mini App</span></span>
+      </a>
+      <a class="tile" href="https://numinae.github.io/ojakh-restaurant/">
+        <span class="ph"><img src="img/work/ojakh.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+        <span class="t"><b>Ojakh</b><span>A restaurant website in liquid glass</span></span>
+      </a>
+      <a class="tile" href="https://numinae.github.io/pulse-app/">
+        <span class="ph"><img src="img/work/pulse.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+        <span class="t"><b>Pulse</b><span>A budgeting app you can tap through</span></span>
+      </a>
+      <a class="tile" href="https://numinae.github.io/kelvara-launch-kit/">
+        <span class="ph"><img src="img/work/kelvara.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+        <span class="t"><b>Kelvara</b><span>A token launch kit: site, Mini App, ad</span></span>
+      </a>
+      <a class="tile" href="https://numinae.github.io/build-the-impossible/">
+        <span class="ph"><img src="img/work/staqo.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+        <span class="t"><b>STAQO</b><span>A toy-brick commercial built in code</span></span>
+      </a>
+      <a class="tile" href="https://github.com/NUMINAE#five-10-second-ads">
+        <span class="ph"><img src="img/work/ads.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+        <span class="t"><b>Five ads</b><span>10-second ads for five brands in five industries</span></span>
+      </a>
+      <a class="tile" href="https://github.com/NUMINAE#product-visuals">
+        <span class="ph"><img src="img/work/product.jpg" alt="" loading="lazy" width="1200" height="750"></span>
+        <span class="t"><b>Product photography</b><span>Products and ads shot entirely with AI</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-make">
+    <h2 id="h-make">What Numinae makes</h2>
+    <div class="group"><h3>Build</h3>
+      <div class="chips"><span>Telegram bots</span><span>Telegram Mini Apps</span><span>E-commerce sites</span><span>Custom websites</span><span>Landing pages</span><span>Mobile app design</span></div>
+    </div>
+    <div class="group"><h3>Create with AI</h3>
+      <div class="chips"><span>Commercials and ads</span><span>Product photography</span><span>Motion graphics</span><span>Characters and virtual influencers</span><span>AI image and video</span></div>
+    </div>
+  </section>
+
+  <footer><img src="img/numinae-mark-head-white.svg" alt="" width="22" height="22">Numinae Studio · 2026</footer>
+</main>
+
+</body>
+</html>
