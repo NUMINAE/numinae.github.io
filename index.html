@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Numinae Studio</title>
+<link rel="canonical" href="https://numinae.github.io/">
 <meta name="description" content="Digital and AI studio. Telegram bots and Mini Apps, websites and stores, commercials, product photography, motion and characters. Message me on Telegram: @NuminaeStudio.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -70,7 +71,7 @@ img{display:block;max-width:100%}
 
 /* ---------- intro ---------- */
 .intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
-.intro .word{width:min(300px,72vw);height:auto}
+.intro .wordh{margin:0;padding:0;font-size:0;line-height:0;display:block}.intro .word{width:min(300px,72vw);height:auto}
 .intro .kicker{font:400 12px/16px var(--display);letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin:-6px 0 0}
 .intro p{margin:0;font-size:18px;line-height:29px;color:var(--ink);max-width:30em;text-wrap:balance}
 
@@ -140,7 +141,7 @@ footer img{width:22px;height:22px;opacity:.8}
 
 <main class="page">
   <section class="intro">
-    <img class="word" src="img/numinae-wordmark-white.svg" alt="Numinae" width="600" height="80">
+    <h1 class="wordh"><img class="word" src="img/numinae-wordmark-white.svg" alt="Numinae Studio" width="600" height="80"></h1>
     <p class="kicker">Digital and AI studio</p>
     <p>Numinae builds the digital side of a business: Telegram bots and Mini Apps, websites and stores. And it makes the visuals that sell it, with AI: commercials, product photography, motion and characters.</p>
   </section>
@@ -230,7 +231,8 @@ footer img{width:22px;height:22px;opacity:.8}
     </div>
   </section>
 
-  <footer><img src="img/numinae-mark-head-white.svg" alt="" width="22" height="22">Numinae Studio · 2026</footer>
+  <footer><img src="img/numinae-mark-head-white.svg" alt="" width="22" height="22"><span>Numinae Studio · <span id="yr">2026</span></span></footer>
+<script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
 </main>
 
 </body>
